@@ -34,7 +34,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y \
             git zip unzip autoconf libtool pkg-config \
-            zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo6 cmake libffi-dev \
+            zlib1g-dev libncurses-dev libtinfo6 cmake libffi-dev \
             libssl-dev automake ccache
 
       - name: Cache Buildozer
@@ -47,23 +47,11 @@ jobs:
 
       - name: Install Buildozer & Cython
         run: pip install --upgrade buildozer cython==0.29.36
-              - name: Install Buildozer & Cython
-        run: pip install --upgrade buildozer cython==0.29.36
 
       - name: Link Android SDK tools for Buildozer
         run: |
           mkdir -p /usr/local/lib/android/sdk/tools
           ln -sfn /usr/local/lib/android/sdk/cmdline-tools/latest/bin /usr/local/lib/android/sdk/tools/bin
-
-      - name: Build APK
-        run: buildozer -v android debug
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: app-debug-apk
-          path: bin/*.apk
-
 
       - name: Build APK
         run: buildozer -v android debug
