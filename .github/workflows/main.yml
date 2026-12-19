@@ -51,7 +51,8 @@ jobs:
       - name: Link Android SDK tools for Buildozer
         run: |
           mkdir -p /usr/local/lib/android/sdk/tools
-          ln -sfn /usr/local/lib/android/sdk/cmdline-tools/latest/bin /usr/local/lib/android/sdk/tools/bin
+          CMDLINE_BIN=$(dirname $(find /usr/local/lib/android/sdk/cmdline-tools -name sdkmanager | head -n 1))
+          ln -sfn "$CMDLINE_BIN" /usr/local/lib/android/sdk/tools/bin
 
       - name: Build APK
         run: buildozer -v android debug
