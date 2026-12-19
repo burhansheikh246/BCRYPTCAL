@@ -29,6 +29,7 @@ android.accept_sdk_license = True
 android.allow_backup = True
 android.debug_artifact = apk
 android.release_artifact = apk
+android.sdk_path = /usr/local/lib/android/sdk
 # no permissions needed
 
 # python-for-android: 'develop' is what carries the newer SDL2 / NDK 28 / 16 KB-page fixes
