@@ -47,6 +47,23 @@ jobs:
 
       - name: Install Buildozer & Cython
         run: pip install --upgrade buildozer cython==0.29.36
+              - name: Install Buildozer & Cython
+        run: pip install --upgrade buildozer cython==0.29.36
+
+      - name: Link Android SDK tools for Buildozer
+        run: |
+          mkdir -p /usr/local/lib/android/sdk/tools
+          ln -sfn /usr/local/lib/android/sdk/cmdline-tools/latest/bin /usr/local/lib/android/sdk/tools/bin
+
+      - name: Build APK
+        run: buildozer -v android debug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug-apk
+          path: bin/*.apk
+
 
       - name: Build APK
         run: buildozer -v android debug
